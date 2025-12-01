@@ -219,10 +219,22 @@ def compute_trip_duration(df):
     """
     Compute trip duration in minutes based on start_time and end_time columns.
 
-    Minimal implementation for TDD (GREEN step).
+    Args:
+        df (pd.DataFrame): DataFrame containing 'start_time' and 'end_time'
+
+    Returns:
+        pd.DataFrame: Original DataFrame with a new 'trip_duration' column
     """
+    if df is None or "start_time" not in df.columns or "end_time" not in df.columns:
+        return df
+
     df = df.copy()
-    df["trip_duration"] = (
-        pd.to_datetime(df["end_time"]) - pd.to_datetime(df["start_time"])
-    ).dt.total_seconds() / 60  # convert seconds → minutes
+
+    # Convert to datetime
+    start = pd.to_datetime(df["start_time"], errors="coerce")
+    end = pd.to_datetime(df["end_time"], errors="coerce")
+
+    # Compute duration (minutes)
+    df["trip_duration"] = (end - start).dt.total_seconds() / 60
+
     return df
