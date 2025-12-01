@@ -214,3 +214,15 @@ def get_daily_averages(df):
     daily_avg = df.groupby('Date')[numeric_cols].mean().reset_index()
     
     return daily_avg
+
+def compute_trip_duration(df):
+    """
+    Compute trip duration in minutes based on start_time and end_time columns.
+
+    Minimal implementation for TDD (GREEN step).
+    """
+    df = df.copy()
+    df["trip_duration"] = (
+        pd.to_datetime(df["end_time"]) - pd.to_datetime(df["start_time"])
+    ).dt.total_seconds() / 60  # convert seconds → minutes
+    return df
